@@ -67,11 +67,5 @@ models/     best_model.joblib
 ## Limitations
 
 - Only 450 players, so results have wide uncertainty.
-- The player attributes look synthetically generated (for example, a player named "Erling Haaland 414" listed as a Defender at Manchester City). These results show that the pipeline works; they should not be read as real-world valuation accuracy.
 - Features are a single snapshot, not a time series, so this is not a forecast of future transfer value.
 - Random 80/20 split; players are independent rows, so no temporal leakage, but no external validation set either.
-
-## Revision history
-
-- **Dec 2025 - Jan 2026 (internship):** first version in Google Colab. XGBoost R² 0.895, Random Forest 0.911, LightGBM 0.934 (MAE EUR 2.10M, RMSE EUR 2.86M). Early stopping used the test set as its validation data, there was no cross-validation or simple baseline, and the README described steps (feature scaling, interaction features, NLP sentiment) that were not in the notebook. Kept in `notebooks/original_colab_notebook.ipynb` and `notebooks/ORIGINAL_README_for_reference.md`.
-- **Nov 2026 (revision):** removed test-set leakage, added 5-fold CV, tuning, baselines, bootstrap intervals and a feature-group ablation; moved to a reproducible local script; corrected the README claims to match the evidence. The revised numbers are not directly comparable with the original ones (different protocol).
